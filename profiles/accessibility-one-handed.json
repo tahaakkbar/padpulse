@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "accessibility-one-handed",
+  "name": "Accessibility Keyboard Bridge",
+  "description": "Maps common face/shoulder buttons to keyboard shortcuts for single-hand play.",
+  "author": "PadPulse",
+  "layout": "auto",
+  "tags": ["accessibility", "keyboard", "remapping"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.12,
+      "outer_deadzone": 0.92,
+      "deadzone_mode": "radial",
+      "curve": "s-curve",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.12,
+      "outer_deadzone": 0.92,
+      "deadzone_mode": "radial",
+      "curve": "precision",
+      "exponent": 1.8,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.05, "sensitivity": 1.4 },
+    "right": { "deadzone": 0.05, "sensitivity": 1.4 }
+  },
+  "button_remap": {
+    "south": "key:SPACE",
+    "east": "key:ESC",
+    "west": "key:R",
+    "north": "key:E",
+    "lb": "key:SHIFT",
+    "rb": "key:CTRL",
+    "start": "key:ENTER",
+    "select": "key:TAB"
+  }
+}

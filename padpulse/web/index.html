@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PadPulse — Universal Controller Tester &amp; Remapper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>PadPulse</h1>
+        <p class="subtitle">Zero-bloat controller tester, drift lab &amp; remapper</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="layoutSelect" aria-label="Controller button layout">
+        <option value="auto">Layout: Auto</option>
+        <option value="xbox">Xbox</option>
+        <option value="playstation">PlayStation</option>
+        <option value="switch">Nintendo Switch</option>
+        <option value="generic">Generic</option>
+      </select>
+      <button id="simToggle" class="btn btn-secondary" type="button">Demo Simulator: Off</button>
+      <span id="connBadge" class="badge badge-idle">No controller detected</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Live Status Strip -->
+    <section class="card controller-banner">
+      <div class="banner-info">
+        <div class="info-label">ACTIVE DEVICE</div>
+        <div id="deviceName" class="device-name">Press any button on a connected controller or enable Demo Simulator</div>
+        <div class="meta-row">
+          <span>Mapping: <strong id="deviceMapping">—</strong></span>
+          <span>Layout: <strong id="detectedLayout">Generic</strong></span>
+          <span>Inputs Active: <strong id="activeCount">0</strong></span>
+        </div>
+      </div>
+      <div class="polling-readout">
+        <div class="hz-big"><span id="hzValue">0</span><small>Hz</small></div>
+        <div class="hz-sub">Avg <span id="avgMs">0.0</span> ms · Jitter <span id="jitterMs">0.0</span> ms</div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Controller + Triggers -->
+    <section class="grid-main">
+      <div class="card svg-card">
+        <div class="card-head">
+          <h2>Live Controller Map</h2>
+          <div class="head-actions">
+            <button id="btnClearTests" class="btn btn-ghost" type="button">Reset Tests</button>
+            <button id="btnVibrate" class="btn btn-ghost" type="button">Test Rumble</button>
+          </div>
+        </div>
+
+        <div class="triggers-bar">
+          <div class="trigger-item">
+            <div class="trigger-label"><span id="lblLT">LT / L2</span><span id="valLT">0%</span></div>
+            <div class="bar-track"><div id="barLT" class="bar-fill"></div></div>
+          </div>
+          <div class="trigger-item">
+            <div class="trigger-label"><span id="lblRT">RT / R2</span><span id="valRT">0%</span></div>
+            <div class="bar-track"><div id="barRT" class="bar-fill"></div></div>
+          </div>
+        </div>
+
+        <svg id="padSvg" viewBox="0 0 640 310" class="pad-svg" aria-label="Interactive controller diagram">
+          <!-- Shoulders -->
+          <rect id="pad-lb" class="pad-btn" x="108" y="34" width="110" height="24" rx="12" />
+          <text id="txt-lb" class="pad-txt" x="163" y="51" text-anchor="middle">LB</text>
+          <rect id="pad-rb" class="pad-btn" x="422" y="34" width="110" height="24" rx="12" />
+          <text id="txt-rb" class="pad-txt" x="477" y="51" text-anchor="middle">RB</text>
+
+          <!-- Shell -->
+          <path d="M125 64 C90 64 60 95 48 160 L32 248 C25 282 55 302 82 288 L150 238 C178 218 220 222 252 222 L388 222 C420 222 462 218 490 238 L558 288 C585 302 615 282 608 248 L592 160 C580 95 550 64 515 64 Z"
+                class="pad-shell" />
+
+          <!-- Center Buttons -->
+          <rect id="pad-select" class="pad-btn" x="252" y="102" width="38" height="18" rx="9" />
+          <text class="pad-txt-sm" x="271" y="114" text-anchor="middle">SEL</text>
+          <circle id="pad-home" class="pad-btn" cx="320" cy="112" r="18" />
+          <text class="pad-txt-sm" x="320" y="116" text-anchor="middle">⌂</text>
+          <rect id="pad-start" class="pad-btn" x="350" y="102" width="38" height="18" rx="9" />
+          <text class="pad-txt-sm" x="369" y="114" text-anchor="middle">STA</text>
+
+          <!-- Left Stick -->
+          <circle cx="162" cy="138" r="36" class="stick-well" />
+          <circle id="pad-l3" class="stick-cap" cx="162" cy="138" r="22" />
+          <text class="pad-txt-sm" id="txt-l3" x="162" y="142" text-anchor="middle">L3</text>
+
+          <!-- Right Stick -->
+          <circle cx="388" cy="186" r="36" class="stick-well" />
+          <circle id="pad-r3" class="stick-cap" cx="388" cy="186" r="22" />
+          <text class="pad-txt-sm" id="txt-r3" x="388" y="190" text-anchor="middle">R3</text>
+
+          <!-- D-Pad -->
+          <rect id="pad-dpad_up" class="pad-btn" x="228" y="154" width="28" height="28" rx="6" />
+          <rect id="pad-dpad_down" class="pad-btn" x="228" y="202" width="28" height="28" rx="6" />
+          <rect id="pad-dpad_left" class="pad-btn" x="204" y="178" width="28" height="28" rx="6" />
+          <rect id="pad-dpad_right" class="pad-btn" x="252" y="178" width="28" height="28" rx="6" />
+          <rect x="230" y="180" width="24" height="24" rx="4" class="pad-dpad-core" />
+
+          <!-- Face Buttons -->
+          <circle id="pad-north" class="pad-btn" cx="478" cy="106" r="19" />
+          <text id="txt-north" class="pad-txt" x="478" y="111" text-anchor="middle">Y</text>
+
+          <circle id="pad-west" class="pad-btn" cx="438" cy="142" r="19" />
+          <text id="txt-west" class="pad-txt" x="438" y="147" text-anchor="middle">X</text>
+
+          <circle id="pad-east" class="pad-btn" cx="518" cy="142" r="19" />
+          <text id="txt-east" class="pad-txt" x="518" y="147" text-anchor="middle">B</text>
+
+          <circle id="pad-south" class="pad-btn" cx="478" cy="178" r="19" />
+          <text id="txt-south" class="pad-txt" x="478" y="183" text-anchor="middle">A</text>
+        </svg>
+
+        <div id="simControls" class="sim-panel hidden">
+          <strong>Simulator Controls</strong>
+          <label>Simulated Drift: <input id="simDrift" type="range" min="0" max="0.22" step="0.01" value="0.06" /><span id="simDriftVal">0.06</span></label>
+          <label><input id="simSweep" type="checkbox" checked /> Auto Circularity Sweep</label>
+          <label><input id="simButtons" type="checkbox" checked /> Auto Button Pulse</label>
+        </div>
+      </div>
+
+      <!-- Polling & Bounce Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Polling &amp; Switch Health</h2>
+          <span id="bounceBadge" class="badge badge-good">0 bounces</span>
+        </div>
+        <canvas id="pollingCanvas" width="380" height="140" class="chart-canvas"></canvas>
+        <div class="stat-grid">
+          <div class="stat-box"><span>Peak Rate</span><strong id="peakHz">0 Hz</strong></div>
+          <div class="stat-box"><span>Min Delta</span><strong id="minMs">0.0 ms</strong></div>
+          <div class="stat-box"><span>Max Delta</span><strong id="maxMs">0.0 ms</strong></div>
+          <div class="stat-box"><span>Samples</span><strong id="pollSamples">0</strong></div>
+        </div>
+        <h3 class="mini-title">Recent Inputs &amp; Chatter Log</h3>
+        <div id="eventLog" class="event-log">Waiting for button presses...</div>
+      </div>
+    </section>
+
+    <!-- Stick Drift & Circularity Lab -->
+    <section class="grid-sticks">
+      <div class="card stick-card">
+        <div class="card-head">
+          <h2>Left Stick — Drift &amp; Circularity</h2>
+          <span id="leftDriftBadge" class="badge badge-good">Drift: None</span>
+        </div>
+        <div class="stick-layout">
+          <canvas id="leftStickCanvas" width="240" height="240" class="stick-canvas"></canvas>
+          <div class="stick-metrics">
+            <div>Raw: <strong id="leftRaw">0.000, 0.000</strong></div>
+            <div>Output: <strong id="leftOut">0.000, 0.000</strong></div>
+            <div>Magnitude: <strong id="leftMag">0.000</strong></div>
+            <div>Circularity Err: <strong id="leftCirc">—</strong></div>
+            <div>Sectors: <strong id="leftSectors">0 / 72</strong></div>
+            <div class="hint">Rotate stick along the outer rim to measure circularity error.</div>
+            <div class="legend">
+              <span><i class="dot dot-raw"></i>Raw</span>
+              <span><i class="dot dot-out"></i>Remapped</span>
+              <span><i class="dot dot-circ"></i>Rim Sweep</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stick-card">
+        <div class="card-head">
+          <h2>Right Stick — Drift &amp; Circularity</h2>
+          <span id="rightDriftBadge" class="badge badge-good">Drift: None</span>
+        </div>
+        <div class="stick-layout">
+          <canvas id="rightStickCanvas" width="240" height="240" class="stick-canvas"></canvas>
+          <div class="stick-metrics">
+            <div>Raw: <strong id="rightRaw">0.000, 0.000</strong></div>
+            <div>Output: <strong id="rightOut">0.000, 0.000</strong></div>
+            <div>Magnitude: <strong id="rightMag">0.000</strong></div>
+            <div>Circularity Err: <strong id="rightCirc">—</strong></div>
+            <div>Sectors: <strong id="rightSectors">0 / 72</strong></div>
+            <div class="hint">Keep thumb off stick to classify resting drift severity.</div>
+            <div class="legend">
+              <span><i class="dot dot-raw"></i>Raw</span>
+              <span><i class="dot dot-out"></i>Remapped</span>
+              <span><i class="dot dot-circ"></i>Rim Sweep</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deadzone, Sensitivity Curve & Profile Remapper -->
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>Deadzone &amp; Response Curve</h2>
+          <select id="profileSelect" aria-label="Load community profile"></select>
+        </div>
+        <div class="curve-row">
+          <canvas id="curveCanvas" width="220" height="170" class="chart-canvas"></canvas>
+          <div class="sliders">
+            <label>Inner Deadzone: <strong id="innerDzVal">0.08</strong>
+              <input id="innerDz" type="range" min="0" max="0.45" step="0.01" value="0.08" />
+            </label>
+            <label>Outer Deadzone: <strong id="outerDzVal">0.98</strong>
+              <input id="outerDz" type="range" min="0.55" max="1.0" step="0.01" value="0.98" />
+            </label>
+            <label>Deadzone Mode
+              <select id="dzMode">
+                <option value="radial">Radial (recommended)</option>
+                <option value="axial">Axial (per-axis)</option>
+              </select>
+            </label>
+            <label>Curve Shape
+              <select id="curveSelect">
+                <option value="linear">Linear (1:1)</option>
+                <option value="aggressive">Aggressive (fast flick)</option>
+                <option value="precision">Precision (fine aim)</option>
+                <option value="s-curve">S-Curve (smooth steering)</option>
+                <option value="custom">Custom Exponent</option>
+              </select>
+            </label>
+            <label id="expWrap" class="hidden">Exponent: <strong id="expVal">1.00</strong>
+              <input id="curveExp" type="range" min="0.4" max="3.0" step="0.05" value="1.0" />
+            </label>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button id="btnExport" class="btn btn-secondary" type="button">Export JSON</button>
+          <label class="btn btn-secondary file-btn">Import JSON
+            <input id="importFile" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btnSaveServer" class="btn btn-primary" type="button">Save Profile</button>
+        </div>
+        <div id="profileMsg" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Button Remapper</h2>
+          <button id="btnClearRemap" class="btn btn-ghost" type="button">Clear All</button>
+        </div>
+        <p class="hint">Map any controller input to another button or a keyboard target (e.g. <code>key:SPACE</code>) for the native Windows XInput bridge.</p>
+        <div id="remapTable" class="remap-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PadPulse runs 100% locally — no accounts, no telemetry, no background bloat. MIT Licensed.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

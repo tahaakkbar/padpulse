@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "fps-low-deadzone",
+  "name": "FPS Low Deadzone Precision",
+  "description": "Tight deadzones with precision right-stick micro-aim curve and instant triggers.",
+  "author": "PadPulse",
+  "layout": "auto",
+  "tags": ["fps", "shooter", "competitive"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.04,
+      "outer_deadzone": 0.95,
+      "deadzone_mode": "radial",
+      "curve": "aggressive",
+      "exponent": 0.65,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.03,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "precision",
+      "exponent": 1.8,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.01, "sensitivity": 2.0 },
+    "right": { "deadzone": 0.01, "sensitivity": 2.0 }
+  },
+  "button_remap": {
+    "r3": "east",
+    "east": "r3"
+  }
+}

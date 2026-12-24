@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "switch-to-xbox",
+  "name": "Switch Pro -> Xbox Layout Swap",
+  "description": "Swaps A/B and X/Y face buttons so Nintendo controllers match Xbox muscle memory.",
+  "author": "PadPulse",
+  "layout": "switch",
+  "tags": ["switch", "xbox", "swap", "layout"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.08,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.08,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.02, "sensitivity": 1.0 },
+    "right": { "deadzone": 0.02, "sensitivity": 1.0 }
+  },
+  "button_remap": {
+    "south": "east",
+    "east": "south",
+    "west": "north",
+    "north": "west"
+  }
+}

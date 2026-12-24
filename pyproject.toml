@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "padpulse"
+version = "1.0.0"
+description = "Universal zero-bloat controller tester, stick drift & circularity lab, and remapper."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+padpulse = "padpulse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["padpulse*"]
+
+[tool.setuptools.package-data]
+padpulse = ["web/*"]

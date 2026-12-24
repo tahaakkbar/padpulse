@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "rocket-league",
+  "name": "Rocket League Aerial Control",
+  "description": "Low deadzone with snappy flick curve and bumper air-roll remap.",
+  "author": "PadPulse",
+  "layout": "auto",
+  "tags": ["rocket-league", "sports", "competitive"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.05,
+      "outer_deadzone": 0.94,
+      "deadzone_mode": "radial",
+      "curve": "aggressive",
+      "exponent": 0.65,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.08,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.02, "sensitivity": 1.25 },
+    "right": { "deadzone": 0.02, "sensitivity": 1.25 }
+  },
+  "button_remap": {
+    "rb": "east",
+    "west": "lb"
+  }
+}

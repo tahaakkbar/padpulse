@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "racing-smooth",
+  "name": "Racing Smooth Steering",
+  "description": "S-curve left stick for smooth apex steering and full-travel linear triggers.",
+  "author": "PadPulse",
+  "layout": "auto",
+  "tags": ["racing", "sim", "steering"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.03,
+      "outer_deadzone": 1.0,
+      "deadzone_mode": "axial",
+      "curve": "s-curve",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.1,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.01, "sensitivity": 1.0 },
+    "right": { "deadzone": 0.01, "sensitivity": 1.0 }
+  },
+  "button_remap": {
+    "lb": "key:Q",
+    "rb": "key:E"
+  }
+}
