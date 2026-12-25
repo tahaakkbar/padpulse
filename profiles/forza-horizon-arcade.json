@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "forza-horizon-arcade",
+  "name": "Forza Horizon / Arcade Racing",
+  "description": "Gentle center S-curve steering paired with progressive gas and brake trigger sensitivity.",
+  "author": "Community",
+  "layout": "auto",
+  "tags": ["racing", "arcade", "forza", "steering"],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.05,
+      "outer_deadzone": 1.0,
+      "deadzone_mode": "axial",
+      "curve": "s-curve",
+      "exponent": 1.15,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.08,
+      "outer_deadzone": 0.98,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1.0,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": { "deadzone": 0.03, "sensitivity": 1.1 },
+    "right": { "deadzone": 0.03, "sensitivity": 1.15 }
+  },
+  "button_remap": {}
+}
