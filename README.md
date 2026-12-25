@@ -3,6 +3,10 @@
 **No accounts. No bloatware. No background telemetry.**
 A tiny, zero-dependency universal controller tester, stick-drift & circularity lab, polling-rate analyzer, and remapper that works with **Xbox, PlayStation (DualSense/DualShock), Nintendo Switch Pro, and generic controllers**.
 
+**[Live Demo — Try PadPulse in Your Browser (GitHub Pages)](https://tahaakkbar.github.io/padpulse/)**
+
+![PadPulse Demo](docs/demo.gif)
+
 ## Features
 - **Live Visual Controller Map** — Auto-detects Xbox, PlayStation, Switch, or Generic button labels and animates sticks, triggers, D-pad, and buttons in real time.
 - **Stick Drift & Circularity Lab** — Measures resting drift severity (`None` / `Minor` / `Moderate` / `Severe`), draws a 72-sector rim sweep polygon, and calculates average circularity error %.

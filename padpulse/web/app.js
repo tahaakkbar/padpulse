@@ -616,19 +616,30 @@
   }
 
   async function loadProfilesFromServer() {
-    try {
-      const res = await fetch("/api/profiles");
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data.profiles) && data.profiles.length) {
+    const applyProfiles = (data) => {
+      if (Array.isArray(data?.profiles) && data.profiles.length) {
         state.profiles = data.profiles;
         state.activeProfile = structuredClone(data.profiles[0]);
         populateProfileDropdown();
         syncCurveControlsFromProfile();
         renderRemapTable();
+        return true;
       }
+      return false;
+    };
+
+    try {
+      const res = await fetch("/api/profiles");
+      if (res.ok && applyProfiles(await res.json())) return;
     } catch {
-      // Static mode (e.g. GitHub Pages): keep fallback profile
+      // Fall through to static GitHub Pages bundle
+    }
+
+    try {
+      const res = await fetch("./profiles.json");
+      if (res.ok) applyProfiles(await res.json());
+    } catch {
+      // Keep built-in fallback profile
     }
   }
 
