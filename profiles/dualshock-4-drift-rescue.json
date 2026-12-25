@@ -1,0 +1,17 @@
+{
+  "name": "Old Controller Drift Rescue (High Deadzone)",
+  "author": "aaqilmohamedkt",
+  "description": "High inner deadzone for worn DualShock 4 sticks that drift at rest. Trades fine aim for a stable centre; lower inner_deadzone if your controller is healthier.",
+  "target_pad": "DualShock 4",
+  "version": 1,
+  "settings": {
+    "deadzone": {"mode": "radial", "inner": 0.18, "outer": 0.95},
+    "curve": {"type": "linear", "exponent": 1.0},
+    "smoothing": 0.0,
+    "trigger_deadzone": 0.05,
+    "swap_sticks": false,
+    "invert_y": false,
+    "vibration": 1.0,
+    "remap": {}
+  }
+}
