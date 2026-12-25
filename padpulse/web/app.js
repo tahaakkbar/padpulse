@@ -221,28 +221,28 @@
     ctx.clearRect(0, 0, w, h);
 
     // Outer boundary circle
-    ctx.strokeStyle = "#2b3d5d";
+    ctx.strokeStyle = "#b8b0a2";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
 
     // Crosshairs
-    ctx.strokeStyle = "#1b273d";
+    ctx.strokeStyle = "#dfd9ce";
     ctx.beginPath();
     ctx.moveTo(cx - radius - 8, cy); ctx.lineTo(cx + radius + 8, cy);
     ctx.moveTo(cx, cy - radius - 8); ctx.lineTo(cx, cy + radius + 8);
     ctx.stroke();
 
     // Inner deadzone ring
-    ctx.strokeStyle = "rgba(239, 68, 68, 0.55)";
-    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "rgba(196, 43, 28, 0.75)";
+    ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.arc(cx, cy, radius * cfg.inner_deadzone, 0, Math.PI * 2);
     ctx.stroke();
 
     // Outer deadzone ring
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.strokeStyle = "rgba(107, 102, 93, 0.45)";
     ctx.beginPath();
     ctx.arc(cx, cy, radius * cfg.outer_deadzone, 0, Math.PI * 2);
     ctx.stroke();
@@ -261,9 +261,9 @@
     }
     if (hasPoints) {
       ctx.closePath();
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.8)";
-      ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#b87d14";
+      ctx.fillStyle = "rgba(184, 125, 20, 0.14)";
+      ctx.lineWidth = 1.75;
       ctx.fill();
       ctx.stroke();
     }
@@ -271,7 +271,7 @@
     // Raw dot
     const rpx = cx + clamp(rx, -1.15, 1.15) * radius;
     const rpy = cy + clamp(ry, -1.15, 1.15) * radius;
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#e84c1e";
     ctx.beginPath();
     ctx.arc(rpx, rpy, 6, 0, Math.PI * 2);
     ctx.fill();
@@ -279,8 +279,8 @@
     // Remapped output dot
     const opx = cx + clamp(ox, -1, 1) * radius;
     const opy = cy + clamp(oy, -1, 1) * radius;
-    ctx.fillStyle = "#22c55e";
-    ctx.strokeStyle = "#dcfce7";
+    ctx.fillStyle = "#1f6e5c";
+    ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(opx, opy, 5, 0, Math.PI * 2);
@@ -302,17 +302,17 @@
     for (let i = 0; i < data.length; i++) {
       const val = data[i];
       const bh = clamp((val / maxScale) * (h - 20), 2, h - 10);
-      ctx.fillStyle = val <= 8.5 ? "#22c55e" : val <= 18 ? "#38bdf8" : "#f59e0b";
+      ctx.fillStyle = val <= 8.5 ? "#1f6e5c" : val <= 18 ? "#e84c1e" : "#b87d14";
       ctx.fillRect(w - (data.length - i) * barW, h - bh, Math.max(2, barW - 1), bh);
     }
 
     // Target 8ms (125Hz) line
     const y8 = h - clamp((8.0 / maxScale) * (h - 20), 2, h - 10);
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.strokeStyle = "rgba(26,25,23,0.28)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(0, y8); ctx.lineTo(w, y8); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#8ea0bd";
+    ctx.fillStyle = "#6b665d";
     ctx.font = "10px ui-monospace, monospace";
     ctx.fillText("125Hz (8ms)", 6, Math.max(12, y8 - 4));
   }
@@ -328,7 +328,7 @@
     ctx.clearRect(0, 0, w, h);
 
     // Grid
-    ctx.strokeStyle = "#1b273d";
+    ctx.strokeStyle = "#dfd9ce";
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const gx = pad + (pw / 4) * i;
@@ -338,13 +338,13 @@
     }
 
     // Diagonal linear reference
-    ctx.strokeStyle = "rgba(142,160,189,0.35)";
+    ctx.strokeStyle = "rgba(107,102,93,0.4)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(pad, pad + ph); ctx.lineTo(pad + pw, pad); ctx.stroke();
     ctx.setLineDash([]);
 
     const cfg = state.activeProfile.sticks.left;
-    ctx.strokeStyle = "#38bdf8";
+    ctx.strokeStyle = "#e84c1e";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let i = 0; i <= 80; i++) {
@@ -357,7 +357,7 @@
     }
     ctx.stroke();
 
-    ctx.fillStyle = "#8ea0bd";
+    ctx.fillStyle = "#6b665d";
     ctx.font = "10px ui-monospace, monospace";
     ctx.fillText("in", w - 18, h - 6);
     ctx.fillText("out", 4, 14);
