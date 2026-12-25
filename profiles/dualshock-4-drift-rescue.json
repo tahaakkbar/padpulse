@@ -1,17 +1,44 @@
 {
+  "schema_version": 1,
+  "id": "dualshock-4-drift-rescue",
   "name": "Old Controller Drift Rescue (High Deadzone)",
+  "description": "For worn DualShock 4 sticks that drift at rest. A larger deadzone reduces fine aiming control. Lower inner_deadzone on both sticks if your controller needs less correction.",
   "author": "aaqilmohamedkt",
-  "description": "High inner deadzone for worn DualShock 4 sticks that drift at rest. Trades fine aim for a stable centre; lower inner_deadzone if your controller is healthier.",
-  "target_pad": "DualShock 4",
-  "version": 1,
-  "settings": {
-    "deadzone": {"mode": "radial", "inner": 0.18, "outer": 0.95},
-    "curve": {"type": "linear", "exponent": 1.0},
-    "smoothing": 0.0,
-    "trigger_deadzone": 0.05,
-    "swap_sticks": false,
-    "invert_y": false,
-    "vibration": 1.0,
-    "remap": {}
-  }
+  "layout": "auto",
+  "tags": [
+    "drift",
+    "dualshock-4",
+    "high-deadzone"
+  ],
+  "sticks": {
+    "left": {
+      "inner_deadzone": 0.18,
+      "outer_deadzone": 0.95,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "right": {
+      "inner_deadzone": 0.18,
+      "outer_deadzone": 0.95,
+      "deadzone_mode": "radial",
+      "curve": "linear",
+      "exponent": 1,
+      "invert_x": false,
+      "invert_y": false
+    }
+  },
+  "triggers": {
+    "left": {
+      "deadzone": 0.05,
+      "sensitivity": 1
+    },
+    "right": {
+      "deadzone": 0.05,
+      "sensitivity": 1
+    }
+  },
+  "button_remap": {}
 }
